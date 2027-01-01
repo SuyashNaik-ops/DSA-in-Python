@@ -19,7 +19,7 @@ target = 9
 [0, 1]
 ```
 
-**Explanation:**
+**Explanation:
 
 - `nums[0] = 2`
 - `nums[1] = 7`
