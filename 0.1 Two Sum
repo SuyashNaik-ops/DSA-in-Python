@@ -1,0 +1,195 @@
+# LeetCode 1 – Two Sum
+
+## Problem Description
+
+Given an array of integers `nums` and an integer `target`, find two different elements whose sum is equal to the target.
+
+Return the **indices** of those two elements.
+
+### Example
+
+**Input:**
+```python
+nums = [2, 7, 11, 15]
+target = 9
+```
+
+**Output:**
+```python
+[0, 1]
+```
+
+**Explanation:**
+
+- `nums[0] = 2`
+- `nums[1] = 7`
+- `2 + 7 = 9`
+
+Therefore, the answer is `[0, 1]`.
+
+---
+
+## Approach 1: Brute Force
+
+### What is Brute Force?
+
+Brute force means checking all possible combinations until we find the correct answer.
+
+In this problem, we use two loops to compare pairs of elements.
+
+### Python Code
+
+```python
+class Solution:
+    def twoSum(self, nums, target):
+        for i in range(len(nums)):
+            for j in range(i + 1, len(nums)):
+                if nums[i] + nums[j] == target:
+                    return [i, j]
+```
+
+---
+
+## Code Explanation
+
+### 1. Function Definition
+
+```python
+def twoSum(self, nums, target):
+```
+
+- `self`: Refers to the current object of the class.
+- `nums`: Input array.
+- `target`: Required sum.
+
+### 2. Outer For Loop
+
+```python
+for i in range(len(nums)):
+```
+
+- Traverses the array.
+- `i` represents the index of the first element.
+
+### 3. Inner For Loop
+
+```python
+for j in range(i + 1, len(nums)):
+```
+
+- Checks the elements after index `i`.
+- `j` represents the index of the second element.
+- `i + 1` prevents checking the same element twice.
+
+### 4. If Condition
+
+```python
+if nums[i] + nums[j] == target:
+```
+
+Checks whether the sum of the two elements equals the target.
+
+### 5. Return Statement
+
+```python
+return [i, j]
+```
+
+Returns the indices of the two elements.
+
+**Important:** We use `return`, not `print`, because LeetCode expects the function to return the answer.
+
+---
+
+## Dry Run
+
+Input:
+
+```python
+nums = [2, 7, 11, 15]
+target = 9
+```
+
+| i | j | nums[i] | nums[j] | Sum | Result |
+|---|---|---|---|---|---|
+| 0 | 1 | 2 | 7 | 9 | Found |
+
+Since `2 + 7 = 9`, the function returns:
+
+```python
+[0, 1]
+```
+
+---
+
+## Time and Space Complexity
+
+| Complexity | Result | Explanation |
+|---|---|---|
+| Time Complexity | O(n²) | Two nested loops check possible pairs. |
+| Space Complexity | O(1) | No additional data structure is used. |
+
+---
+
+## Important Python Concepts Learned
+
+| Concept | Meaning |
+|---|---|
+| `class` | Defines a class. |
+| `def` | Defines a function. |
+| `self` | Refers to the current object. |
+| `nums` | Input array. |
+| `target` | Required sum. |
+| `len(nums)` | Returns the number of elements. |
+| `range()` | Generates a sequence of numbers. |
+| `i` | First index. |
+| `j` | Second index. |
+| `nums[i]` | Value at index `i`. |
+| `if` | Checks a condition. |
+| `return` | Sends the answer back. |
+
+### What does `->` mean?
+
+In Python, `->` is used for a return type hint.
+
+Example:
+
+```python
+def twoSum(self, nums: list[int], target: int) -> list[int]:
+```
+
+It indicates that the function is expected to return a list of integers.
+
+---
+
+## Key Learnings
+
+1. Understood how arrays and indexes work.
+2. Learned how to use nested `for` loops.
+3. Learned how to compare two array elements.
+4. Understood the difference between an index and an element.
+5. Learned why `return` is used instead of `print` in LeetCode.
+6. Implemented the brute-force approach.
+7. Understood time and space complexity.
+
+---
+
+## Problem Information
+
+- **Platform:** LeetCode
+- **Problem Number:** 1
+- **Difficulty:** Easy
+- **Topic:** Arrays
+- **Technique:** Brute Force
+- **Language:** Python
+- **Status:** Solved
+
+---
+
+## Future Improvement
+
+The brute-force approach takes O(n²) time.
+
+An optimized solution can use a Hash Map (Dictionary) to solve the problem in O(n) average time.
+
+This is a future optimization to learn after understanding the brute-force approach.
